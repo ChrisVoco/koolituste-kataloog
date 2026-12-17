@@ -1,20 +1,23 @@
 
 function CategoryFilter({
   categories,
-  activeCategory,
-  onCategoryChange
+  selectedCategory,
+  setSelectedCategory
 }) {
   return (
-    <div className="category-filter">
+    <div className="category-filter" aria-label="Koolituste kategooriad">
+      <button
+        className={selectedCategory === "Kõik" ? "active" : ""}
+        onClick={() => setSelectedCategory("Kõik")}
+      >
+        Kõik
+      </button>
+
       {categories.map((category) => (
         <button
           key={category}
-          className={
-            activeCategory === category
-              ? "category-button active"
-              : "category-button"
-          }
-          onClick={() => onCategoryChange(category)}
+          className={selectedCategory === category ? "active" : ""}
+          onClick={() => setSelectedCategory(category)}
         >
           {category}
         </button>

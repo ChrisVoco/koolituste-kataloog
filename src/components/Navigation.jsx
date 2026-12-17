@@ -1,9 +1,10 @@
 
 function Navigation() {
   return (
-    <nav className="navigation">
+    <nav className="navigation" aria-label="Põhinavigatsioon">
       <a href="#">Avaleht</a>
-      <a href="#courses">Koolitused</a>
+      <a href="#popular">Populaarsed</a>
+      <a href="#courses">Kõik koolitused</a>
       <a href="#contact">Kontakt</a>
     </nav>
   );

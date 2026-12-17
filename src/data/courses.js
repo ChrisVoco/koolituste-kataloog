@@ -1,44 +1,65 @@
-export const courses = [
+
+const courses = [
   {
     id: 1,
-    title: "Veebiarenduse alused",
+    name: "Veebiarenduse alused",
     category: "Programmeerimine",
-    description: "Õpi looma kaasaegseid veebilehti HTML-i, CSS-i ja JavaScripti abil.",
+    description: "Õpi looma veebilehti HTML-i, CSS-i ja JavaScriptiga.",
     duration: "24 tundi",
+    price: "240 €",
+    trainer: "Jaan Tamm",
+    popular: true
   },
   {
     id: 2,
-    title: "Andmete analüüs Pythoniga",
+    name: "Andmete analüüs Pythoniga",
     category: "Andmeanalüüs",
-    description: "Õpi andmeid töötlema, analüüsima ja visualiseerima Pythoniga.",
+    description: "Andmete töötlemine ja lihtsam visualiseerimine.",
     duration: "30 tundi",
+    price: "320 €",
+    trainer: "Mari Maasikas",
+    popular: false
   },
   {
     id: 3,
-    title: "Kasutajaliidese kujundamine",
+    name: "Kasutajaliidese kujundamine",
     category: "Disain",
-    description: "Tutvu kasutajaliidese kujundamise põhimõtete ja tööriistadega.",
+    description: "Hea kasutajaliidese põhimõtted ja lihtsad prototüübid.",
     duration: "18 tundi",
+    price: "210 €",
+    trainer: "Kristi Kask",
+    popular: true
   },
   {
     id: 4,
-    title: "Reacti sissejuhatus",
+    name: "Reacti sissejuhatus",
     category: "Programmeerimine",
-    description: "Õpi looma veebirakendusi Reacti komponentide abil.",
+    description: "Komponendid ja nende kasutamine veebirakenduses.",
     duration: "20 tundi",
+    price: "280 €",
+    trainer: "Andrei Lepp",
+    popular: true
   },
   {
     id: 5,
-    title: "Andmete visualiseerimine",
+    name: "Andmete visualiseerimine",
     category: "Andmeanalüüs",
-    description: "Õpi esitama andmeid arusaadavate graafikute ja diagrammidena.",
+    description: "Graafikute ja diagrammide loomine andmetest.",
     duration: "16 tundi",
+    price: "190 €",
+    trainer: "Mari Maasikas",
+    popular: false
   },
   {
     id: 6,
-    title: "Veebilehe kujunduse alused",
+    name: "Veebilehe kujunduse alused",
     category: "Disain",
-    description: "Õpi kasutama värve, tüpograafiat ja paigutust veebidisainis.",
+    description: "Värvid, tüpograafia ja lehe paigutus.",
     duration: "12 tundi",
+    price: "160 €",
+    trainer: "Kristi Kask",
+    popular: false
   }
 ];
+
+export default courses;

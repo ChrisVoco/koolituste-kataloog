@@ -1,46 +1,60 @@
 
-.header {
-  background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
+* {
+  box-sizing: border-box;
 }
 
-.header-inner {
-  min-height: 70px;
-  margin: 0 auto;
-  padding: 0 24px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background-color: #f5f5f5;
+}
 
+/* Add this rule for React's wrapper */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  min-height: 70px;
+  padding: 0 24px;
+  background: white;
+  border-bottom: 1px solid #ddd;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.logo {
+.header h2 {
+  margin: 0;
   font-size: 22px;
-  font-weight: bold;
-  color: #292929;
-  text-decoration: none;
 }
 
 .navigation {
   display: flex;
-  align-items: center;
   gap: 25px;
 }
 
 .navigation a {
-  color: #555555;
+  color: #555;
   text-decoration: none;
   font-size: 14px;
 }
 
-.navigation a:hover {
-  color: #222222;
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .main-content {
-  min-height: calc(100vh - 130px);
+  max-width: 1100px;
   margin: 0 auto;
   padding: 35px 24px 50px;
+  flex: 1;
+  width: 100%;
 }
 
 .intro {
@@ -48,128 +62,107 @@
 }
 
 .intro h1 {
-  font-size: 28px;
-  font-weight: 600;
   margin: 0 0 10px;
+  font-size: 28px;
 }
 
 .intro p {
-  color: #777777;
-  font-size: 14px;
   margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.popular-section {
+  margin-bottom: 35px;
+  padding: 20px;
+  background: #eeeeee;
+  border-radius: 5px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2,
+.courses-section h2 {
+  margin: 0;
+  font-size: 21px;
 }
 
 .category-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 22px;
+  margin: 20px 0 22px;
 }
 
-.category-button {
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 4px;
+.category-filter button {
   padding: 9px 17px;
-  color: #555555;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  color: #555;
+  cursor: pointer;
   font-size: 13px;
-  transition: 0.2s;
 }
 
-.category-button:hover {
-  border-color: #555555;
+.category-filter button.active,
+.category-filter button:hover {
+  background: #333;
+  border-color: #333;
+  color: white;
 }
 
-.category-button.active {
-  background: #333333;
-  color: #ffffff;
-  border-color: #333333;
-}
-
-.course-grid {
+.courses-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
 .course-card {
-  background: #ffffff;
+  min-height: 210px;
+  padding: 20px;
   border: 1px solid #e5e5e5;
   border-radius: 5px;
-  padding: 20px;
-
-  display: flex;
-  flex-direction: column;
-
-  min-height: 115px;
+  background: white;
 }
 
 .course-category {
-  color: #888888;
+  color: #888;
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
-.course-card h2 {
-  font-size: 17px;
-  font-weight: 600;
+.course-card h3 {
   margin: 13px 0 10px;
+  font-size: 17px;
 }
 
-.course-description {
-  color: #666666;
+.course-card p {
+  min-height: 62px;
+  margin: 0 0 15px;
+  color: #666;
   font-size: 13px;
   line-height: 1.6;
-  margin: 0 0 15px;
 }
 
 .course-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  color: #777777;
+  gap: 5px;
+  color: #777;
   font-size: 12px;
-  margin-top: auto;
-}
-
-.course-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid #eeeeee;
-}
-
-.course-bottom strong {
-  font-size: 15px;
-}
-
-.course-bottom button {
-  border: 1px solid #cccccc;
-  background: #ffffff;
-  border-radius: 4px;
-  padding: 8px 11px;
-  font-size: 12px;
-  color: #333333;
-}
-
-.course-bottom button:hover {
-  background: #eeeeee;
 }
 
 .empty-message {
-  color: #777777;
-  padding: 20px 0;
+  color: #777;
 }
 
 .footer {
+  padding: 18px;
   background: #eaeaea;
-  padding: 18px 20px;
+  color: #666;
   text-align: center;
-  color: #666666;
   font-size: 13px;
 }
 
@@ -178,23 +171,24 @@
 }
 
 @media (max-width: 800px) {
-  .course-grid {
+  .courses-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 550px) {
-  .header-inner {
+  .header {
     flex-direction: column;
     gap: 15px;
     padding: 18px;
   }
 
   .navigation {
+    flex-wrap: wrap;
     gap: 15px;
   }
 
-  .course-grid {
+  .courses-grid {
     grid-template-columns: 1fr;
   }
 
